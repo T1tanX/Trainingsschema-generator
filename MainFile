@@ -1,0 +1,478 @@
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.Scanner;
+
+interface Center{
+    Random random=new Random();
+
+    default String getEasy(boolean x, String[] y){
+        int randomIndex;
+        if(!x) {
+            randomIndex = random.nextInt(3);
+        }else{
+            randomIndex = 3 + random.nextInt(3);
+        }
+        return y[randomIndex];
+    }
+
+    default String getMedium(boolean x, String[] y){
+        int randomIndex;
+        if (!x) {
+            randomIndex = random.nextInt(3);
+        } else {
+            randomIndex = 3 + random.nextInt(3);
+        }
+        return y[randomIndex];
+    }
+
+    String getSelected();
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Schema{
+    private final ArrayList<String> schema= new ArrayList<>();
+    public void setSchema(String x){
+        schema.add(x);
+    }
+
+    public void getSchema(){
+        System.out.println("}----------------------------------------------------------{");
+        for(String i: schema){
+            System.out.println(i);
+        }
+        System.out.println("}----------------------------------------------------------{");
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Arm extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Arm(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+    private final String [] Easy= {"Close-grip Push-ups: 3 sets - 10/15 reps"
+            ,"Towel curl: 3 sets - 10/12 reps"
+            ,"Chin-ups: 3 sets - 6/10 reps"
+            ,"Lat pulldown: 3 sets - 6/10 reps"
+            ,"Close-grip Bench press: 3 sets - 10/15 reps"
+            ,"Hammer curls: 3 sets - 10/12 reps"};
+
+    private final String [] Medium= {"Triceps Dips: 3 sets - 10/12 reps"
+            ,"Pseudo Planche Push-ups: 3 sets - 8/12 reps"
+            ,"Close-grip Push-ups: 3 sets - 12/15 reps"
+            ,"Dumbbell Hammer Curls: 3 sets - 10/12 reps"
+            ,"EZ Bar Curl: 3 sets - 8/12 reps"
+            ,"Overhead Dumbbell Triceps Extension: 3 sets - 8/12 reps"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Leg extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Leg(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+
+    private final String [] Easy= {"Bodyweight Squats: 3 sets - 12/15 reps"
+            ,"Lunges: 3 sets - 10/12 reps (each leg)"
+            ,"Calf Raises: 3 sets - 15/20 reps"
+            ,"Leg Press: 3 sets - 10/12 reps"
+            ,"Seated Leg Curl: 3 sets - 10/12 reps"
+            ,"Dumbbell Step-Ups: 3 sets - 8/12 reps (each leg)"};
+
+    private final String [] Medium= {"Jump Squats: 3 sets - 12/15 reps"
+            ,"Bulgarian Split Squats: 3 sets - 10/12 reps (each leg)"
+            ,"Single-Leg Calf Raises: 3 sets - 12/15 reps (each leg)"
+            ,"Barbell Squats: 3 sets - 8/12 reps"
+            ,"Leg Curl Machine: 3 sets - 10/12 reps"
+            ,"Dumbbell Lunges: 3 sets - 10/12 reps (each leg)"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Back extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Back(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+    private final String [] Easy= {"Inverted Rows: 3 sets - 8/12 reps"
+            ,"Superman Exercise: 3 sets - 10/15 reps"
+            ,"Reverse Snow Angels: 3 sets - 12/15 reps"
+            ,"Lat Pulldown: 3 sets - 10/12 reps"
+            ,"Seated Cable Row: 3 sets - 10/12 reps"
+            ,"Dumbbell Bent-Over Rows: 3 sets - 10/12 reps (each arm)"};
+
+    private final String [] Medium= {"Pull-ups: 3 sets - 6/10 reps"
+            ,"Archer Rows: 3 sets - 8/12 reps"
+            ,"Superman Hold: 3 sets - 20/30 seconds"
+            ,"Bent-Over Barbell Rows: 3 sets - 10/12 reps"
+            ,"T-Bar Row: 3 sets - 8/12 reps"
+            ,"Lat Pulldown (Heavier Load): 3 sets - 8/12 reps"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Chest extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Chest(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+    private final String [] Easy= {"Push-ups: 3 sets - 10/15 reps"
+            ,"Incline Push-ups: 3 sets - 12/15 reps"
+            ,"Knee Push-ups: 3 sets - 12/15 reps"
+            ,"Chest Press Machine: 3 sets - 10/12 reps"
+            ,"Dumbbell Flyes: 3 sets - 10/12 reps"
+            ,"Incline Bench Press: 3 sets - 8/12 reps"};
+
+    private final String [] Medium= {"Diamond Push-ups: 3 sets - 12/15 reps"
+            ,"Archer Push-ups: 3 sets - 8/12 reps"
+            ,"Decline Push-ups: 3 sets - 10/15 reps"
+            ,"Barbell Bench Press: 3 sets - 8/12 reps"
+            ,"Incline Dumbbell Press: 3 sets - 8/12 reps"
+            ,"Cable Chest Flyes: 3 sets - 10/12 reps"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Shoulder extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Shoulder(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+    private final String [] Easy= {"Pike Push-ups: 3 sets - 10/15 reps"
+            ,"Wall Walks: 3 sets - 5/10 reps"
+            ,"Seated Lateral Raises: 3 sets - 10/12 reps"
+            ,"Dumbbell Front Raises: 3 sets - 10/12 reps"
+            ,"Resistance Band Shoulder Press: 3 sets - 10/12 reps"
+            ,"Dumbbell Reverse Flys: 3 sets - 10/12 reps"};
+
+    private final String [] Medium= {"Handstand Push-ups: 3 sets - 6/10 reps"
+            ,"Archer Pike Push-ups: 3 sets - 8/12 reps"
+            ,"Dumbbell Arnold Press: 3 sets - 8/12 reps"
+            ,"Cable Lateral Raises: 3 sets - 10/12 reps"
+            ,"Seated Dumbbell Shoulder Press: 3 sets - 8/12 reps"
+            ,"Barbell Overhead Press: 3 sets - 6/10 reps"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Core extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Core(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+    private final String [] Easy= {"Plank: 3 sets - 20/30 seconds",
+            "Leg Raises: 3 sets - 12/15 reps",
+            "Bicycle Crunches: 3 sets - 15/20 reps",
+            "Ab Wheel Rollouts: 3 sets - 8/12 reps",
+            "Cable Woodchoppers: 3 sets - 10/12 reps",
+            "Medicine Ball Russian Twists: 3 sets - 10/12 reps"};
+
+    private final String [] Medium= {"Hanging Leg Raises: 3 sets - 8/12 reps",
+            "V-ups: 3 sets - 10/12 reps",
+            "Plank to Push-up: 3 sets - 10/12 reps",
+            "Cable Crunches: 3 sets - 8/12 reps",
+            "Weighted Sit-ups: 3 sets - 10/12 reps",
+            "Ab Rollouts (Using an Ab Wheel): 3 sets - 8/12 reps"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Hips extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Hips(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+    private final String [] Easy= {"Glute Bridges: 3 sets - 12/15 reps",
+            "Clamshells: 3 sets - 12/15 reps",
+            "Standing Hip Abductions: 3 sets - 12/15 reps",
+            "Dumbbell Hip Thrusts: 3 sets - 10/12 reps",
+            "Resistance Band Lateral Walks: 3 sets - 10/12 reps",
+            "Barbell Hip Thrusts: 3 sets - 8/10 reps"};
+
+    private final String [] Medium= {"Bulgarian Split Squats: 3 sets - 8/12 reps",
+            "Single-leg Romanian Deadlifts: 3 sets - 8/12 reps",
+            "Step-ups (With Dumbbells): 3 sets - 8/12 reps",
+            "Barbell Deadlifts: 3 sets - 6/10 reps",
+            "Kettlebell Swings: 3 sets - 10/12 reps",
+            "Sumo Deadlifts: 3 sets - 6/10 reps"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+class Ankles extends Schema implements Center{
+    private final String level;
+    private final boolean equipment;
+
+    Ankles(boolean x, String y){
+        this.equipment=x;
+        this.level=y;
+    }
+
+    private final String [] Easy= {"Seated Ankle Circles: 3 sets - 12/15 reps",
+            "Calf Raises: 3 sets - 12/15 reps",
+            "Toe Walks: 3 sets - 12/15 reps",
+            "Resistance Band Ankle Flexion: 3 sets - 10/12 reps",
+            "Seated Dumbbell Calf Raises: 3 sets - 10/12 reps",
+            "Smith Machine Calf Raises: 3 sets - 8/10 reps"};
+
+    private final String [] Medium= {"Single-leg Calf Raises: 3 sets - 8/12 reps",
+            "Jump Rope: 3 sets - 30/60 seconds",
+            "Explosive Calf Jumps: 3 sets - 10/12 reps",
+            "Barbell Calf Raises: 3 sets - 8/12 reps",
+            "Kettlebell Farmer's Walk on Toes: 3 sets - 10/12 reps",
+            "Seated Machine Calf Raises: 3 sets - 8/10 reps"};
+
+
+    public String getEasy() {
+        return getEasy(equipment,Easy);
+    }
+    public String getMedium() {
+        return getMedium(equipment,Medium);
+    }
+
+    @Override
+    public String getSelected() {
+        if(level.equalsIgnoreCase("easy")){
+            return getEasy();
+        }else if(level.equalsIgnoreCase("medium")){
+            return getMedium();
+        }else{
+            return getEasy();
+        }
+    }
+}
+//----------------------------------------------------------------------------------------------------------------------
+public class Main{
+    public static void main(String[]args){
+        Schema schema=new Schema();
+        Scanner scanner=new Scanner(System.in);
+
+        String goal;
+        String level;
+        boolean equipment1;
+
+        System.out.println("Choose goal: weight loss/strenght/endurance/mobility/stamina");
+        goal= scanner.nextLine();
+        System.out.println("Choose level: easy/medium");
+        level= scanner.nextLine();
+        System.out.println("Equipment: yes/no");
+        String text=scanner.nextLine();
+        equipment1= text.equalsIgnoreCase("yes");
+
+        if(goal.equalsIgnoreCase("weightloss")||goal.equalsIgnoreCase("weight loss")){
+            Chest chest=new Chest(equipment1, level);
+            Leg leg=new Leg(equipment1,level);
+            Back back=new Back(equipment1,level);
+            Core core=new Core(equipment1, level);
+
+            schema.setSchema(chest.getSelected());
+            schema.setSchema(leg.getSelected());
+            schema.setSchema(back.getSelected());
+            schema.setSchema(core.getSelected());
+        }else if(goal.equalsIgnoreCase("strenght")){
+            Chest chest=new Chest(equipment1, level);
+            Leg leg=new Leg(equipment1,level);
+            Back back=new Back(equipment1,level);
+            Shoulder shoulder=new Shoulder(equipment1, level);
+            Arm arm=new Arm(equipment1, level);
+
+            schema.setSchema(chest.getSelected());
+            schema.setSchema(leg.getSelected());
+            schema.setSchema(back.getSelected());
+            schema.setSchema(shoulder.getSelected());
+            schema.setSchema(arm.getSelected());
+        }else if(goal.equalsIgnoreCase("endurance")){
+            Leg leg=new Leg(equipment1,level);
+            Back back=new Back(equipment1,level);
+            Core core=new Core(equipment1, level);
+            Shoulder shoulder=new Shoulder(equipment1, level);
+            Arm arm=new Arm(equipment1, level);
+
+            schema.setSchema(arm.getSelected());
+            schema.setSchema(leg.getSelected());
+            schema.setSchema(back.getSelected());
+            schema.setSchema(shoulder.getSelected());
+            schema.setSchema(core.getSelected());
+        }else if(goal.equalsIgnoreCase("mobility")){
+            Hips hips=new Hips(equipment1, level);
+            Core core=new Core(equipment1, level);
+            Shoulder shoulder=new Shoulder(equipment1, level);
+            Ankles ankles=new Ankles(equipment1, level);
+
+            schema.setSchema(shoulder.getSelected());
+            schema.setSchema(core.getSelected());
+            schema.setSchema(hips.getSelected());
+            schema.setSchema(ankles.getSelected());
+        }else if(goal.equalsIgnoreCase("stamina")){
+            Leg leg=new Leg(equipment1,level);
+            Core core=new Core(equipment1, level);
+            Shoulder shoulder=new Shoulder(equipment1, level);
+            Arm arm=new Arm(equipment1, level);
+
+            schema.setSchema(shoulder.getSelected());
+            schema.setSchema(core.getSelected());
+            schema.setSchema(leg.getSelected());
+            schema.setSchema(arm.getSelected());
+        }else{
+            Chest chest=new Chest(equipment1, level);
+            Leg leg=new Leg(equipment1,level);
+            Back back=new Back(equipment1,level);
+            Shoulder shoulder=new Shoulder(equipment1, level);
+            Arm arm=new Arm(equipment1, level);
+
+            schema.setSchema(chest.getSelected());
+            schema.setSchema(leg.getSelected());
+            schema.setSchema(back.getSelected());
+            schema.setSchema(shoulder.getSelected());
+            schema.setSchema(arm.getSelected());
+        }
+        System.out.println();
+        schema.getSchema();
+    }
+}
